@@ -1,7 +1,7 @@
 ---
 title: Architecture
 summary: The systems around the app and the main paths a request takes inside it, as two diagrams.
-related: [data-layer, database, public-api, emails, notifications]
+related: [data-layer, database, deployment, public-api, emails, notifications]
 code:
   [
     proxy.ts,
@@ -30,7 +30,7 @@ flowchart TB
   app["GeekPower app<br/>Next.js on Netlify<br/>app.geekpower.cz"]
   web["Public website<br/>geekpower.cz"]
 
-  neon[("Neon Postgres<br/>the only database")]
+  neon[("Neon Postgres<br/>main branch")]
   resend["Resend<br/>email"]
   cloud["Cloudinary<br/>images"]
   push["Browser push services"]
@@ -48,6 +48,7 @@ flowchart TB
   web -. "shared cookies on the parent domain:<br/>lang, gp-theme" .- app
 ```
 
+- This is production. Devel (app.devel.geekpower.cz) is a second copy with its own Netlify site and Neon branch ([deployment](deployment.md)).
 - People use the app in a browser or as the installed app ([pwa](pwa.md)). The service worker only shows push notifications.
 - The website has no database of its own: it reads and writes through the [public API](public-api.md). All of that data belongs to the main org ([organizations](organizations.md)).
 - The website sends no email: the app sends all of it through Resend ([emails](emails.md)).

@@ -26,7 +26,7 @@ code:
 
 ### The schema
 
-The schema lives in Neon, and it's changed by hand: `db/*.sql` holds the scripts that were run for each feature (a history, not migrations). After changing it, update the table in `lib/db/schema/` in the same commit, and run `npm run docs:db`, which redraws [database](database.md).
+The schema lives in Neon, and it's changed by hand: `db/*.sql` holds the scripts that were run for each feature (a history, not migrations). Run a script on the Neon `devel` branch first, and on production with the release that needs it ([deployment](deployment.md)). After changing it, update the table in `lib/db/schema/` in the same commit, and run `npm run docs:db`, which redraws [database](database.md).
 
 - `lib/db/schema/` has one file per area, with the columns and primary keys, and comments for the rules that matter to the code. CHECKs, indexes, foreign keys and the bookings' exclusion constraint are only in Neon (see [database](database.md)).
 - Columns are camelCase in TypeScript and snake_case in the database (`firstName: text("first_name")`).

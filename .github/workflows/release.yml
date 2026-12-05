@@ -1,0 +1,52 @@
+# Releases to production (app.geekpower.cz). See docs/deployment.md.
+#
+# The production Netlify site builds only the `production` branch. Creating a release branch
+# (release/04 from main) or merging a PR into one moves `production` to that commit, and
+# Netlify deploys it. Only the newest commit of the newest release branch may do this, so a
+# late fix pushed to an older release branch, or a re-run of an old run, can't roll production back.
+
+name: Release to production
+
+on:
+  push:
+    branches: ["release/**"]
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    # Deleting a release branch also counts as a push; there is nothing to deploy then.
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check this is the newest commit of the newest release branch
+        id: newest
+        run: |
+          newest=$(git ls-remote --heads origin 'refs/heads/release/*' \
+            | sed 's#.*refs/heads/##' | sort -V | tail -n 1)
+          head=$(git ls-remote --heads origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)
+          if [ "$GITHUB_REF_NAME" != "$newest" ]; then
+            echo "::warning::$GITHUB_REF_NAME is not the newest release branch ($newest); production not changed."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_SHA" != "$head" ]; then
+            echo "::warning::$GITHUB_SHA is no longer the head of $GITHUB_REF_NAME; production not changed."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Move the production branch to this commit
+        if: steps.newest.outputs.deploy == 'true'
+        run: |
+          git push --force origin "$GITHUB_SHA:refs/heads/production"
+          echo "production → $GITHUB_REF_NAME @ ${GITHUB_SHA::7}; Netlify deploys app.geekpower.cz next." \
+            >> "$GITHUB_STEP_SUMMARY"

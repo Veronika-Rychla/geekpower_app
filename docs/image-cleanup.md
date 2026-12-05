@@ -45,4 +45,4 @@ sequenceDiagram
   R-->>F: report per folder
 ```
 
-Netlify runs scheduled functions only on the published production deploy, never in `next dev` or deploy previews. Its log is under Logs → Functions → cleanup-images.
+Netlify runs scheduled functions only on a site's published production deploy, never in `next dev` or deploy previews. The devel site's `main` deploy is one too: it must have its own Cloudinary account or no `CRON_SECRET`, or it would delete production images ([deployment](deployment.md)). Its log is under Logs → Functions → cleanup-images.

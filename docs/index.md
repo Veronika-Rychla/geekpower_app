@@ -26,6 +26,7 @@ React 19, TypeScript strict, Next.js 16 (App Router) as a fullstack app on Neon 
 | Doc                                           | What it covers                                                  |
 | --------------------------------------------- | --------------------------------------------------------------- |
 | [architecture](architecture.md)               | The systems around the app and the paths inside it, as diagrams |
+| [deployment](deployment.md)                   | Devel and production environments, release branches             |
 | [database](database.md)                       | Diagrams of every table, generated from Neon                    |
 | [dashboard](dashboard.md)                     | The home page, announcements, contact messages                  |
 | [students](students.md)                       | The students list, a student's page, unlocking                  |

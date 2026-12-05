@@ -1,6 +1,6 @@
 import "server-only";
 
-/** Accounts and passwords (info@geekpower.cz). */
+/** Accounts and passwords */
 export const ACCOUNTS_EMAIL =
   process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
 
